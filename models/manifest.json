@@ -1,0 +1,50 @@
+{
+  "model_version": "catboost-baseline-v1",
+  "artifact": "catboost_baseline.cbm",
+  "model_type": "CatBoostClassifier",
+  "threshold": 0.3,
+  "categorical_features": [
+    "Type"
+  ],
+  "features": [
+    "Type",
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "temperature_delta",
+    "mechanical_power",
+    "wear_torque"
+  ],
+  "derived_feature_formulas": {
+    "temperature_delta": "Process temperature [K] - Air temperature [K]",
+    "mechanical_power": "Torque [Nm] * Rotational speed [rpm] * 2*pi / 60",
+    "wear_torque": "Tool wear [min] * Torque [Nm]"
+  },
+  "training_notebook": "notebooks/02_baseline.ipynb",
+  "training_script": "scripts/export_baseline.py",
+  "training_dataset": "data/raw/ai4i2020.csv",
+  "training_dataset_sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+  "split": {
+    "test_size": 0.2,
+    "validation_share_of_train_val": 0.2,
+    "random_state": 42
+  },
+  "training_rows": 6400,
+  "random_state": 42,
+  "model_parameters": {
+    "iterations": 500,
+    "depth": 6,
+    "learning_rate": 0.05,
+    "auto_class_weights": null,
+    "thread_count": 2
+  },
+  "runtime_versions": {
+    "python": "3.12.13",
+    "catboost": "1.2.10",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0"
+  }
+}

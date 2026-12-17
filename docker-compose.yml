@@ -1,0 +1,11 @@
+services:
+  industrial-intelligence:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      SIMULATION_SEED: ${SIMULATION_SEED:-42}
+      SIMULATION_START_TIME: ${SIMULATION_START_TIME:-2026-01-01T00:00:00+00:00}
+    ports:
+      - "8501:8501"
+    restart: unless-stopped
