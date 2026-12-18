@@ -1,0 +1,14 @@
+name: industrial_intelligence
+version: '1.0.0'
+config-version: 2
+profile: industrial_intelligence
+model-paths: [models]
+test-paths: [tests]
+models:
+  industrial_intelligence:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

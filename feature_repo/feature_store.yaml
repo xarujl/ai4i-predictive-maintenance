@@ -1,0 +1,10 @@
+project: industrial_intelligence
+registry: data/feast/registry.db
+provider: local
+online_store:
+  type: redis
+  connection_string: "redis:6379"
+offline_store:
+  type: file
+  path: data/feast/offline
+entity_key_serialization_version: 3

@@ -1,2 +1,13 @@
 .venv
 data
+.env
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+mlruns/
+models/
+logs/
+IMPLEMENTATION_PLAN.md
+ARCHITECTURE.md
+tests
